@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  margin: 40px;
+  padding: 20px;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+h4 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+h5 {
+  margin-top: 0;
+  font-size: 14px;
+}
+
+h6 {
+  margin-top: 0;
+  font-size: 12px;
+}
+
+code {
+  font-size: 1.2em;
+}
+
+ul {
+  padding-inline-start: 20px;
+}
+
+.game {
+  display: flex;
+  flex-direction: row;
+  margin: 20px;
+}
+
+.game-info {
+  margin-left: 20px;
+}
+
+.status {
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.winner-status {
+  color: yellow;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.square {
+  background: #fff;
+  border: 2px solid #999;
+  float: left;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 60px;
+  height: 60px;
+  margin-right: -2px;
+  margin-top: -2px;
+  padding: 0;
+  text-align: center;
+  width: 60px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.square:hover {
+  background: #f0f0f0;
+}
+
+.square:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(0,123,255,0.6);
+}
+
+/* X character styling */
+.square.x-player {
+  color: green;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* O character styling */
+.square.o-player {
+  color: red;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Winning square styling */
+.square.winning-square {
+  background-color: #ffeb3b !important;
+  color: #333 !important;
+  text-shadow: none !important;
+  animation: pulse 1s infinite;
+}
+
+.square.winning-square.x-player {
+  color: #2e7d32 !important;
+}
+
+.square.winning-square.o-player {
+  color: #c62828 !important;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 235, 59, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(255, 235, 59, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 235, 59, 0);
+  }
+}
+
+.board-row {
+  position: relative;
+}
+
+.board-row:after {
+  clear: both;
+  content: '';
+  display: table;
+}
+
+/* Winning line styles */
+.game-board {
+  position: relative;
+}
+
+.winning-line {
+  position: absolute;
+  background-color: yellow;
+  height: 4px;
+  border-radius: 2px;
+  z-index: 10;
+  animation: drawLine 0.5s ease-in-out;
+}
+
+@keyframes drawLine {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Horizontal lines */
+.winning-line.horizontal-0 {
+  top: 30px;
+  left: 0;
+  width: 176px;
+}
+
+.winning-line.horizontal-1 {
+  top: 88px;
+  left: 0;
+  width: 176px;
+}
+
+.winning-line.horizontal-2 {
+  top: 146px;
+  left: 0;
+  width: 176px;
+}
+
+/* Vertical lines */
+.winning-line.vertical-0 {
+  top: 0;
+  left: 30px;
+  width: 4px;
+  height: 176px;
+}
+
+.winning-line.vertical-1 {
+  top: 0;
+  left: 88px;
+  width: 4px;
+  height: 176px;
+}
+
+.winning-line.vertical-2 {
+  top: 0;
+  left: 146px;
+  width: 4px;
+  height: 176px;
+}
+
+/* Diagonal lines */
+.winning-line.diagonal-0 {
+  top: 2px;
+  left: 2px;
+  width: 248px;
+  height: 4px;
+  transform: rotate(45deg);
+  transform-origin: 0 0;
+}
+
+.winning-line.diagonal-1 {
+  top: 2px;
+  right: 2px;
+  width: 248px;
+  height: 4px;
+  transform: rotate(-45deg);
+  transform-origin: 100% 0;
+}
